@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ustozimga Ish Reja Tizimi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #1abc9c;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            border-radius: 0 0 10px 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--accent-color);
+        }
+
+        /* Form styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .priority-selector {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .priority-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #eee;
+        }
+
+        .priority-option:hover {
+            transform: translateY(-2px);
+        }
+
+        .priority-option.active {
+            border-color: currentColor;
+        }
+
+        .priority-low {
+            color: var(--success-color);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        .priority-medium {
+            color: var(--warning-color);
+            background-color: rgba(243, 156, 18, 0.1);
+        }
+
+        .priority-high {
+            color: var(--danger-color);
+            background-color: rgba(231, 76, 60, 0.1);
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #16a085;
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Task list styles */
+        .task-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 15px;
+            border-radius: 50px;
+            border: 1px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .task-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .task-item {
+            padding: 20px;
+            border-left: 5px solid #ddd;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-item.low {
+            border-left-color: var(--success-color);
+        }
+
+        .task-item.medium {
+            border-left-color: var(--warning-color);
+        }
+
+        .task-item.high {
+            border-left-color: var(--danger-color);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .task-priority {
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .task-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .task-description {
+            color: #555;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .edit-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+
+        .delete-btn:hover {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .status-btn {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-btn:hover {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        /* Statistics */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .calendar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .calendar-days, .calendar-dates {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .day, .date {
+            text-align: center;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .day {
+            font-weight: 600;
+            background-color: #f1f1f1;
+        }
+
+        .date {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .date:hover {
+            background-color: #e3f2fd;
+        }
+
+        .date.today {
+            background-color: var(--accent-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .date.has-tasks {
+            background-color: rgba(52, 152, 219, 0.2);
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .completed {
+            opacity: 0.7;
+            position: relative;
+        }
+
+        .completed::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            right: 10px;
+            height: 2px;
+            background-color: var(--success-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-tasks"></i> Ustozimga Ish Reja Tizimi</h1>
+                    <p class="subtitle">Kunlik ish rejalaringizni samarali boshqaring</p>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Ustoz Foydalanuvchi</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="left-column">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-plus-circle"></i> Yangi Vazifa Qo'shish</h2>
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <label for="taskTitle">Vazifa nomi</label>
+                            <input type="text" id="taskTitle" placeholder="Vazifa nomini kiriting" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taskDescription">Vazifa tavsifi</label>
+                            <textarea id="taskDescription" placeholder="Vazifa haqida batafsil ma'lumot"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Muhimlik darajasi</label>
+                            <div class="priority-selector">
+                                <div class="priority-option priority-low" data-priority="low">
+                                    <i class="fas fa-flag"></i> Past
+                                </div>
+                                <div class="priority-option priority-medium active" data-priority="medium">
+                                    <i class="fas fa-flag"></i> O'rta
+                                </div>
+                                <div class="priority-option priority-high" data-priority="high">
+                                    <i class="fas fa-flag"></i> Yuqori
+                                </div>
+                            </div>
+                            <input type="hidden" id="taskPriority" value="medium">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="taskDate">Muddat</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-save"></i> Vazifani Saqlash
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-list-check"></i> Barcha Vazifalar
+                    </div>
+                    
+                    <div class="task-filters">
+                        <button class="filter-btn active" data-filter="all">Barchasi</button>
+                        <button class="filter-btn" data-filter="active">Faol</button>
+                        <button class="filter-btn" data-filter="completed">Bajarilgan</button>
+                        <button class="filter-btn" data-filter="today">Bugun</button>
+                    </div>
+                    
+                    <div class="task-list" id="taskList">
+                        <!-- Vazifalar bu yerga JavaScript orqali qo'shiladi -->
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Hozircha vazifalar yo'q</h3>
+                            <p>Yuqoridagi forma orqali yangi vazifa qo'shing</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="right-column">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Statistika</h2>
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalTasks">0</div>
+                            <div class="stat-label">Jami Vazifalar</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="activeTasks">0</div>
+                            <div class="stat-label">Faol Vazifalar</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedTasks">0</div>
+                            <div class="stat-label">Bajarilgan</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="highPriorityTasks">0</div>
+                            <div class="stat-label">Yuqori Muhimlik</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card calendar">
+                    <h2 class="card-title"><i class="fas fa-calendar-alt"></i> Kalendar</h2>
+                    <div class="calendar-header">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <h3 id="currentMonth">May 2023</h3>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-days">
+                        <div class="day">Du</div>
+                        <div class="day">Se</div>
+                        <div class="day">Ch</div>
+                        <div class="day">Pa</div>
+                        <div class="day">Ju</div>
+                        <div class="day">Sh</div>
+                        <div class="day">Ya</div>
+                    </div>
+                    <div class="calendar-dates" id="calendarDates">
+                        <!-- Kalendar sanalari JavaScript orqali qo'shiladi -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-lightbulb"></i> Maslahat</h2>
+                    <p id="adviceText">Vazifalaringizni muddatlariga qarab tartibga soling. Yuqori muhimlikdagi vazifalarni birinchi bajarishga harakat qiling.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Ustozimga Ish Reja Tizimi &copy; 2025 - Barcha huquqlar himoyalangan</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // O'zgaruvchilar
+            let tasks = JSON.parse(localStorage.getItem('ustozTasks')) || [];
+            let currentFilter = 'all';
+            let currentDate = new Date();
+            let currentMonth = currentDate.getMonth();
+            let currentYear = currentDate.getFullYear();
+            
+            // DOM elementlari
+            const taskForm = document.getElementById('taskForm');
+            const taskList = document.getElementById('taskList');
+            const priorityOptions = document.querySelectorAll('.priority-option');
+            const taskPriorityInput = document.getElementById('taskPriority');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const calendarDates = document.getElementById('calendarDates');
+            const currentMonthElement = document.getElementById('currentMonth');
+            const prevMonthButton = document.getElementById('prevMonth');
+            const nextMonthButton = document.getElementById('nextMonth');
+            
+            // Maslahatlar ro'yxati
+            const adviceList = [
+                "Vazifalaringizni muddatlariga qarab tartibga soling. Yuqori muhimlikdagi vazifalarni birinchi bajarishga harakat qiling.",
+                "Har kuni ertalab kunlik reja tuzish samaradorlikni oshiradi.",
+                "Murakkab vazifalarni kichik qismlarga ajrating, bajarish osonroq bo'ladi.",
+                "Har bir vazifa uchun aniq muddat belgilang, bu sizni intizimli bo'lishga undaydi.",
+                "Bajarilgan vazifalarni tekshiring, bu sizga motivatsiya beradi.",
+                "Har kuni kamida 3 ta muhim vazifani bajarishga intiling.",
+                "Vazifalarni bajarishda vaqt chegarasi qo'ying, bu samaradorlikni oshiradi."
+            ];
+            
+            // Dastlabki sozlamalar
+            document.getElementById('taskDate').valueAsDate = new Date();
+            updateAdvice();
+            updateStats();
+            renderTasks();
+            generateCalendar(currentMonth, currentYear);
+            
+            // Maslahatni yangilash
+            function updateAdvice() {
+                const randomAdvice = adviceList[Math.floor(Math.random() * adviceList.length)];
+                document.getElementById('adviceText').textContent = randomAdvice;
+            }
+            
+            // Muhimlik darajasini tanlash
+            priorityOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    priorityOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    taskPriorityInput.value = this.getAttribute('data-priority');
+                });
+            });
+            
+            // Yangi vazifa qo'shish
+            taskForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const taskTitle = document.getElementById('taskTitle').value.trim();
+                const taskDescription = document.getElementById('taskDescription').value.trim();
+                const taskPriority = taskPriorityInput.value;
+                const taskDate = document.getElementById('taskDate').value;
+                
+                if (!taskTitle) {
+                    alert('Iltimos, vazifa nomini kiriting!');
+                    return;
+                }
+                
+                const newTask = {
+                    id: Date.now(),
+                    title: taskTitle,
+                    description: taskDescription,
+                    priority: taskPriority,
+                    date: taskDate,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+                
+                tasks.push(newTask);
+                saveTasks();
+                renderTasks();
+                updateStats();
+                generateCalendar(currentMonth, currentYear);
+                
+                // Formani tozalash
+                taskForm.reset();
+                document.getElementById('taskDate').valueAsDate = new Date();
+                
+                // Muhimlikni standart holatga qaytarish
+                priorityOptions.forEach(opt => opt.classList.remove('active'));
+                document.querySelector('.priority-option[data-priority="medium"]').classList.add('active');
+                taskPriorityInput.value = 'medium';
+                
+                // Xabarni ko'rsatish
+                showNotification('Yangi vazifa muvaffaqiyatli qo\'shildi!');
+            });
+            
+            // Vazifalarni filtrlash
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.getAttribute('data-filter');
+                    renderTasks();
+                });
+            });
+            
+            // Vazifalarni chizish
+            function renderTasks() {
+                let filteredTasks = tasks;
+                
+                // Filtrlash
+                if (currentFilter === 'active') {
+                    filteredTasks = tasks.filter(task => !task.completed);
+                } else if (currentFilter === 'completed') {
+                    filteredTasks = tasks.filter(task => task.completed);
+                } else if (currentFilter === 'today') {
+                    const today = new Date().toISOString().split('T')[0];
+                    filteredTasks = tasks.filter(task => task.date === today);
+                }
+                
+                // Vazifalar ro'yxati
+                if (filteredTasks.length === 0) {
+                    taskList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Vazifalar topilmadi</h3>
+                            <p>Filtr bo'yicha vazifalar mavjud emas</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                taskList.innerHTML = '';
+                
+                // Vazifalarni saralash (muddat bo'yicha)
+                filteredTasks.sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                filteredTasks.forEach(task => {
+                    const taskDate = new Date(task.date);
+                    const formattedDate = taskDate.toLocaleDateString('uz-UZ', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    
+                    const priorityText = {
+                        low: 'Past',
+                        medium: 'O\'rta',
+                        high: 'Yuqori'
+                    };
+                    
+                    const priorityClass = {
+                        low: 'low',
+                        medium: 'medium',
+                        high: 'high'
+                    };
+                    
+                    const taskElement = document.createElement('div');
+                    taskElement.className = `task-item ${priorityClass[task.priority]} ${task.completed ? 'completed' : ''}`;
+                    taskElement.innerHTML = `
+                        <div class="task-header">
+                            <div class="task-title">${task.title}</div>
+                            <div class="task-priority ${task.priority}">${priorityText[task.priority]}</div>
+                        </div>
+                        <div class="task-date">
+                            <i class="far fa-calendar"></i> ${formattedDate}
+                        </div>
+                        ${task.description ? `<div class="task-description">${task.description}</div>` : ''}
+                        <div class="task-actions">
+                            <button class="action-btn status-btn" data-id="${task.id}">
+                                <i class="fas ${task.completed ? 'fa-redo' : 'fa-check'}"></i>
+                                ${task.completed ? 'Qayta ochish' : 'Bajarildi'}
+                            </button>
+                            <button class="action-btn edit-btn" data-id="${task.id}">
+                                <i class="fas fa-edit"></i> Tahrirlash
+                            </button>
+                            <button class="action-btn delete-btn" data-id="${task.id}">
+                                <i class="fas fa-trash"></i> O'chirish
+                            </button>
+                        </div>
+                    `;
+                    
+                    taskList.appendChild(taskElement);
+                });
+                
+                // Harakatlar tugmalarini bog'lash
+                document.querySelectorAll('.status-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const taskId = parseInt(this.getAttribute('data-id'));
+                        toggleTaskStatus(taskId);
+                    });
+                });
+                
+                document.querySelectorAll('.edit-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const taskId = parseInt(this.getAttribute('data-id'));
+                        editTask(taskId);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const taskId = parseInt(this.getAttribute('data-id'));
+                        deleteTask(taskId);
+                    });
+                });
+            }
+            
+            // Vazifa holatini o'zgartirish
+            function toggleTaskStatus(taskId) {
+                tasks = tasks.map(task => {
+                    if (task.id === taskId) {
+                        return {...task, completed: !task.completed};
+                    }
+                    return task;
+                });
+                
+                saveTasks();
+                renderTasks();
+                updateStats();
+                showNotification('Vazifa holati o\'zgartirildi!');
+            }
+            
+            // Vazifani tahrirlash
+            function editTask(taskId) {
+                const task = tasks.find(t => t.id === taskId);
+                if (!task) return;
+                
+                document.getElementById('taskTitle').value = task.title;
+                document.getElementById('taskDescription').value = task.description;
+                document.getElementById('taskDate').value = task.date;
+                
+                priorityOptions.forEach(opt => opt.classList.remove('active'));
+                document.querySelector(`.priority-option[data-priority="${task.priority}"]`).classList.add('active');
+                taskPriorityInput.value = task.priority;
+                
+                // Vazifani o'chirish
+                tasks = tasks.filter(t => t.id !== taskId);
+                saveTasks();
+                renderTasks();
+                updateStats();
+                
+                showNotification('Vazifa tahrirlash uchun tayyor!');
+            }
+            
+            // Vazifani o'chirish
+            function deleteTask(taskId) {
+                if (!confirm('Bu vazifani o\'chirishni istaysizmi?')) return;
+                
+                tasks = tasks.filter(task => task.id !== taskId);
+                saveTasks();
+                renderTasks();
+                updateStats();
+                generateCalendar(currentMonth, currentYear);
+                
+                showNotification('Vazifa o\'chirildi!');
+            }
+            
+            // Statistikalarni yangilash
+            function updateStats() {
+                const totalTasks = tasks.length;
+                const activeTasks = tasks.filter(task => !task.completed).length;
+                const completedTasks = tasks.filter(task => task.completed).length;
+                const highPriorityTasks = tasks.filter(task => task.priority === 'high').length;
+                
+                document.getElementById('totalTasks').textContent = totalTasks;
+                document.getElementById('activeTasks').textContent = activeTasks;
+                document.getElementById('completedTasks').textContent = completedTasks;
+                document.getElementById('highPriorityTasks').textContent = highPriorityTasks;
+            }
+            
+            // Kalendarni yaratish
+            function generateCalendar(month, year) {
+                const monthNames = [
+                    'Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun',
+                    'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'
+                ];
+                
+                currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+                
+                // Kalendar uchun birinchi kun
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const daysInMonth = lastDay.getDate();
+                const startingDay = firstDay.getDay();
+                
+                // Kalendar kunlarini tozalash
+                calendarDates.innerHTML = '';
+                
+                // Oldingi oyning oxirgi kunlari
+                const prevMonthLastDay = new Date(year, month, 0).getDate();
+                for (let i = 0; i < startingDay; i++) {
+                    const dateElement = document.createElement('div');
+                    dateElement.className = 'date';
+                    dateElement.textContent = prevMonthLastDay - startingDay + i + 1;
+                    calendarDates.appendChild(dateElement);
+                }
+                
+                // Joriy oy kunlari
+                const today = new Date();
+                const currentMonthTasks = tasks.filter(task => {
+                    const taskDate = new Date(task.date);
+                    return taskDate.getMonth() === month && taskDate.getFullYear() === year;
+                });
+                
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dateElement = document.createElement('div');
+                    dateElement.className = 'date';
+                    dateElement.textContent = day;
+                    
+                    // Bugungi kunni belgilash
+                    if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                        dateElement.classList.add('today');
+                    }
+                    
+                    // Vazifalari bor kunlarni belgilash
+                    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    const hasTasks = currentMonthTasks.some(task => task.date === dateStr);
+                    
+                    if (hasTasks) {
+                        dateElement.classList.add('has-tasks');
+                    }
+                    
+                    calendarDates.appendChild(dateElement);
+                }
+                
+                // Keyingi oyning birinchi kunlari
+                const totalCells = 42; // 6 ta qator
+                const cellsSoFar = startingDay + daysInMonth;
+                const remainingCells = totalCells - cellsSoFar;
+                
+                for (let i = 1; i <= remainingCells; i++) {
+                    const dateElement = document.createElement('div');
+                    dateElement.className = 'date';
+                    dateElement.textContent = i;
+                    calendarDates.appendChild(dateElement);
+                }
+            }
+            
+            // Oldingi oy
+            prevMonthButton.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            // Keyingi oy
+            nextMonthButton.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentMonth, currentYear);
+            });
+            
+            // Vazifalarni saqlash
+            function saveTasks() {
+                localStorage.setItem('ustozTasks', JSON.stringify(tasks));
+            }
+            
+            // Xabarnoma ko'rsatish
+            function showNotification(message) {
+                // Oddiy xabarnoma yaratish
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--accent-color);
+                    color: white;
+                    padding: 15px 20px;
+                    border-radius: 6px;
+                    box-shadow: var(--shadow);
+                    z-index: 1000;
+                    animation: slideIn 0.3s ease;
+                `;
+                
+                // Animatsiya qo'shish
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                // Xabarnomani olib tashlash
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+            
+            // Har 10 daqiqada maslahatni yangilash
+            setInterval(updateAdvice, 600000);
+        });
+    </script>
+</body>
+</html>
